@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+  async function checkGeoAndRedirect() {
+    try {
+      // User ki IP location fetch kar rahe hain
+      let response = await fetch('https://ipapi.co/json/');
+      let data = await response.json();
+      
+      let countryCode = data.country_code; // Jaise 'IN' for India
+
+      // Agar user India se nahi hai, toh use Poki wale link par redirect kar do
+      if (countryCode && countryCode !== 'IN') {
+        window.location.href = "https://poki.com/en/g/hill-climb-racing-lite"; 
+      }
+    } catch (error) {
+      console.error("Geo IP check failed:", error);
+      // Agar API fail ho jaye ya block ho, toh default page (India wala) load hota rahega
+    }
+  }
+
+  // Page load hote hi check run hoga
+  checkGeoAndRedirect();
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>𝐃𝐮𝐫𝐠𝐚 𝐎𝐧𝐥𝐢𝐧𝐞 | 𝐋𝐞𝐠𝐚𝐥 𝐏𝐥𝐚𝐭𝐟𝐨𝐫𝐦</title>
